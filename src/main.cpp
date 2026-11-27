@@ -67,6 +67,11 @@ int main(int argc, char* argv[])
 
     pet.show();
 
+    // 第一次运行（还没有记录过位置）给一句提示，免得用户找不到猫在哪
+    if (!snapshotMode && config.lastPosition().x() < 0) {
+        pet.showBubble(QStringLiteral("喵~ 我在这儿，点我摸摸头"));
+    }
+
     if (snapshotMode) {
         pet.showBubble(QStringLiteral("喵~ 抓到一只小虫子！"));
         const QString path = parser.value(snapshotOption);

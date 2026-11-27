@@ -10,9 +10,14 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
+if(WIN32)
+    enable_language(RC)
+endif()
+
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Widgets)
 
 set(CUTECAT_SOURCES
+    app.rc
     src/main.cpp
     src/pet.h
     src/pet.cpp

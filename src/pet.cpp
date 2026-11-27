@@ -265,8 +265,13 @@ void PetWindow::onFrame()
     const qint64 now = frameClock_.elapsed();
     double dt = double(now - lastTickMs_) / 1000.0;
     lastTickMs_ = now;
-    dt = qBound(0.0, dt, 0.1);
 
+    // 收进托盘时不重绘也不推进动画，别白烧 CPU
+    if (!isVisible()) {
+        return;
+    }
+
+    dt = qBound(0.0, dt, 0.1);
     if (skin_) {
         skin_->tick(dt);
     }
