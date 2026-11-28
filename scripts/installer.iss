@@ -4,9 +4,9 @@
 ; Keep this file pure ASCII (no Chinese .isl shipped with Inno Setup by default).
 
 #define MyAppName "CuteCat"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "hbxdss"
-#define MyAppURL "https://github.com/hbxdss/CuteCat"
+#define MyAppURL "https://github.com/hbxdss/CuteCat-One"
 #define MyAppExeName "CuteCat.exe"
 
 [Setup]
